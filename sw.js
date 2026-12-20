@@ -1,18 +1,14 @@
-const CACHE_NAME = "DarkIsBetter-v1";
+const CACHE_NAME = "DarkIsBetter-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./styles/styles.css",
+  "./JS/app.js",
   "./icons/iconMain.png",
-  "./icons/iconMain.png",
-  "./fonts/nothing-font-5x7.otf"
-  // Si agregas archivos locales, añádelos aquí, por ejemplo:
-  // "./styles.css",
-  // "./app.js",
-  // "./fonts/doto.woff2"
+  "./fonts/nothing-font-5x7.otf"‹
 ];
 
-// 1. Instalar y precachear el shell de la app
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
@@ -20,7 +16,6 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-// 2. Limpiar cachés viejos al actualizar versión
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -34,7 +29,6 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// 3. Responder desde caché primero (con fallback a red)
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
