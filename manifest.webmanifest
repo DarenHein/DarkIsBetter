@@ -1,0 +1,23 @@
+{
+  "name": "DarkIsBetter",
+  "short_name": "DarkIsBetter",
+  "description": "Convierte PDFs a modo oscuro de forma local y privada.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0f12",
+  "theme_color": "#0d0f12",
+  "icons": [
+    {
+      "src": "./icons/iconMain.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/iconMain.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
